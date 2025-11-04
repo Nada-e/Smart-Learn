@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartLearn - Learn Smarter, Grow Faster</title>
+  
+  <!-- Google Fonts - Montserrat & Roboto -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* -- RESET -- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f4f9fc;
+      color: #0f2137;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    a {
+      color: #00856f;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #005740;
+      outline-offset: 2px;
+      outline: 2px solid #005740;
+      border-radius: 4px;
+    }
+    button {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 30px;
+      padding: 0.85rem 2.5rem;
+      background: #00cba9;
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(0, 203, 169, 0.4);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+      letter-spacing: 0.04em;
+    }
+    button:hover, button:focus {
+      background: #00916d;
+      box-shadow: 0 12px 25px rgba(0, 145, 109, 0.6);
+      outline: none;
+    }
+
+
+    /* -- CONTAINER -- */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      width: 100%;
+    }
+
+
+    /* -- HEADER / NAV -- */
+    header {
+      padding: 1.25rem 0;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #00856f;
+      letter-spacing: 0.04em;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo svg {
+      stroke: #00cba9;
+      stroke-width:2;
+      width: 32px;
+      height: 32px;
+      fill: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .nav-links a {
+      color: #555b6e;
+      padding: 0.1rem 0;
+      position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: #00856f;
+      outline: none;
+    }
+    .nav-links a::after {
+      content: '';
+      height: 3px;
+      width: 0;
+      background: #00cba9;
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      transition: width 0.3s ease;
+      border-radius: 3px;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus::after {
+      width: 100%;
+    }
+
+
+    /* -- HERO SECTION -- */
+    #hero {
+      background: linear-gradient(135deg, #005740 0%, #00cba9 100%);
+      text-align: center;
+      padding: 8rem 1.25rem 6rem;
+      color: #e5f9f6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+    #hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3.8rem;
+      max-width: 680px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      filter: drop-shadow(0 4px 4px rgba(0, 135, 92, 0.5));
+    }
+    #hero p {
+      font-size: 1.45rem;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      font-weight: 400;
+      opacity: 0.9;
+      letter-spacing: 0.02em;
+    }
+
+
+    /* -- ABOUT SECTION -- */
+    #about {
+      background: #fff;
+      padding: 4.5rem 1.25rem 3rem;
+      color: #15263f;
+      text-align: center;
+      user-select: text;
+    }
+    #about h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+      color: #055a47;
+      letter-spacing: 0.04em;
+    }
+    #about p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
+      opacity: 0.85;
+      color: #3b4b63;
+    }
+
+    
+    /* -- COURSES SECTION -- */
+    #courses {
+      padding: 3.5rem 1.25rem 5rem;
+      max-width: 1080px;
+      margin: 0 auto;
+      user-select: none;
+    }
+    #courses h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: #055a47;
+      letter-spacing: 0.05em;
+      text-align: center;
+      user-select: none;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.4rem 2.8rem;
+    }
+    .course-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 12px 22px rgb(0 203 169 / 0.15);
+      padding: 1rem 1.25rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .course-card:hover,
+    .course-card:focus-within {
+      transform: scale(1.08);
+      box-shadow: 0 20px 54px rgb(0 203 169 / 0.3);
+      outline: none;
+      z-index: 15;
+    }
+    .course-image {
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 18px rgb(0 203 169 / 0.12);
+      pointer-events: none;
+      user-select: none;
+    }
+    .course-title {
+      font-weight: 700;
+      font-size: 1.375rem;
+      margin-bottom: 0.75rem;
+      color: #037353;
+      user-select: text;
+    }
+    .course-desc {
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #056953dd;
+      margin-bottom: 1.75rem;
+      min-height: 4rem;
+      user-select: text;
+      line-height: 1.4;
+      letter-spacing: 0.005em;
+    }
+    .learn-more-btn {
+      background: transparent;
+      border: 2.5px solid #00cba9;
+      color: #00cba9;
+      padding: 0.7rem 2rem;
+      border-radius: 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      user-select: none;
+      text-decoration: none;
+    }
+    .learn-more-btn:hover,
+    .learn-more-btn:focus {
+      background: #00cba9;
+      color: white;
+      outline: none;
+      box-shadow: 0 8px 30px rgba(0, 203, 169, 0.9);
+    }
+    .learn-more-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      transition: transform 0.3s ease;
+    }
+    .learn-more-btn:hover svg,
+    .learn-more-btn:focus svg {
+      transform: translateX(5px);
+    }
+
+    /* -- CTA Section -- */
+    #cta {
+      background: #00cba9;
+      color: #062b2c;
+      padding: 5rem 1.25rem 5rem;
+      text-align: center;
+      user-select: none;
+      border-radius: 0 0 60px 60px;
+      box-shadow: 0 -12px 30px rgb(0 203 169 / 0.25);
+    }
+    #cta h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.7rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    #cta p {
+      font-size: 1.25rem;
+      max-width: 580px;
+      text-align: center;
+      margin: 0 auto 2.8rem;
+      line-height: 1.6;
+      opacity: 0.85;
+      letter-spacing: 0.01em;
+    }
+
+    footer {
+      background: #0f3e39;
+      color: #a3d9c1;
+      padding: 2.5rem 1.5rem 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .footer-bottom {
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 1.6rem;
+    }
+    .social-icons a {
+      color: #a3d9c1;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover,
+    .social-icons a:focus {
+      color: #00cba9;
+      outline: none;
+      text-shadow: 0 0 8px #00cba9bd;
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 768px) {
+      #hero h1 {
+        font-size: 2.6rem;
+      }
+      #hero p {
+        font-size: 1.1rem;
+      }
+      .course-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.8rem 2rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .nav-links {
+        display: none;
+      }
+      header {
+        padding: 1rem 1rem;
+      }
+      #hero {
+        padding: 4rem 1rem 3rem;
+      }
+      #hero h1 {
+        font-size: 2rem;
+      }
+      #hero p {
+        font-size: 1rem;
+      }
+      .course-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .learn-more-btn {
+        font-size: 0.95rem;
+      }
+      #cta h2 {
+        font-size: 2rem;
+      }
+      #cta p {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <div class="logo" aria-label="SmartLearn logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <polyline points="2,12 12,2 22,12 12,22 2,12" />
+            <line x1="12" y1="2" x2="12" y2="22" />
+          </svg>
+          SmartLearn
+        </div>
+        <div class="nav-links">
+          <a href="#hero" tabindex="0">Home</a>
+          <a href="#courses" tabindex="0">Courses</a>
+          <a href="#about" tabindex="0">About</a>
+          <a href="#cta" tabindex="0">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" aria-label="Hero section">
+      <h1>Learn smarter, grow faster!</h1>
+      <p>Achieve your career goals with our expert-led online courses.</p>
+      <button id="getStartedBtn" aria-label="Get Started with courses">Get Started Free</button>
+    </section>
+
+    <section id="about" aria-labelledby="about-title" tabindex="-1">
+      <div class="container">
+        <h2 id="about-title">About SmartLearn</h2>
+        <p>Our mission is to provide accessible, high-quality education in modern tech and business fields. We empower you to learn the skills you need to succeed in today's competitive landscape.</p>
+      </div>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-title" tabindex="-1">
+      <div class="container">
+        <h2 id="courses-title">Explore Popular Courses</h2>
+        <div class="course-grid" role="list">
+
+          <article class="course-card" role="listitem" tabindex="0" aria-label="Web Development course">
+            <img
+              class="course-image"
+              src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=600&q=80"
+              alt="Person coding on laptop"
+              loading="lazy"
+              decoding="async"
+            />
+            <h3 class="course-title">Web Development</h3>
+            <p class="course-desc">Master front-end and back-end technologies to build modern websites and applications.</p>
+            <a href="#courses" class="learn-more-btn" aria-label="Learn more about Web Development course">
+              Learn More
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/><polyline points="12 5 19 12 12 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </a>
+          </article>
+
+          <article class="course-card" role="listitem" tabindex="0" aria-label="UI/UX Design course">
+            <img 
+              class="course-image"
+              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+              alt="Sketch of user interface wireframe"
+              loading="lazy"
+              decoding="async"
+            />
+            <h3 class="course-title">UI/UX Design</h3>
+            <p class="course-desc">Create intuitive and beautiful user interfaces that solve real-world problems.</p>
+            <a href="#courses" class="learn-more-btn" aria-label="Learn more about UI/UX Design course">
+              Learn More
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/><polyline points="12 5 19 12 12 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </a>
+          </article>
+
+          <article class="course-card" role="listitem" tabindex="0" aria-label="Digital Marketing course">
+            <img 
+              class="course-image"
+              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80"
+              alt="Person using tablet showing marketing charts"
+              loading="lazy"
+              decoding="async"
+            />
+            <h3 class="course-title">Digital Marketing</h3>
+            <p class="course-desc">Learn SEO, content marketing, and social media strategies to grow businesses online.</p>
+            <a href="#courses" class="learn-more-btn" aria-label="Learn more about Digital Marketing course">
+              Learn More
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/><polyline points="12 5 19 12 12 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" aria-label="Call to action">
+      <h2>Ready to Start Learning?</h2>
+      <p>Join thousands of learners and take the next step in your career today. Your first week is on us.</p>
+      <button id="joinNow" aria-label="Join now for free">Join Now For Free</button>
+    </section>
+
+  </main>
+
+  <footer aria-label="Site footer">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; gap:1rem; padding: 1.5rem 0; font-size:0.9rem; color:#677d7a;">
+      <div>Nada Elsayed</div>
+      <div style="display:flex; gap:1.8rem; font-size:1.7rem;">
+        <a href="#" aria-label="Twitter" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.33.36a9.1 9.1 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.59 0c-2.44 0-4.42 1.98-4.42 4.42 0 .34.04.67.11.98C8.17 5.3 4.38 3.43 1.67 0a4.46 4.46 0 0 0-.6 2.22c0 1.53.78 2.88 1.97 3.67a4.52 4.52 0 0 1-2-.55v.06c0 2.15 1.53 3.94 3.55 4.33a4.52 4.52 0 0 1-2 .07c.56 1.75 2.19 3.03 4.12 3.07A9.06 9.06 0 0 1 1 18.29 12.76 12.76 0 0 0 7 20c8.32 0 12.87-6.9 12.87-12.88 0-.2 0-.42-.01-.62A9.22 9.22 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12.07c0-5.51-4.47-10-10-10S2 6.56 2 12.07a10.1 10.1 0 0 0 7.25 9.68v-6.84H7.27v-2.84h2V9.94c0-2 1.2-3.11 3-3.11.87 0 1.78.16 1.78.16v2h-1c-1 0-1.31.61-1.31 1.24v1.48h2.23l-.36 2.84h-1.87v6.84a10.1 10.1 0 0 0 7.25-9.68z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.69v-5.69c0-1.36-.03-3.1-1.89-3.1-1.9 0-2.19 1.48-2.19 3v5.79H9.65V9.5h3.55v1.5h.05c.5-.95 1.72-1.94 3.54-1.94 3.79 0 4.49 2.5 4.49 5.75v6.6zM5.34 8a2.14 2.14 0 1 1 0-4.28 2.14 2.14 0 0 1 0 4.28zm1.86 12.45H3.46V9.5h3.74v10.96zM22.23 0H1.77A1.77 1.77 0 0 0 0 1.77v20.45A1.77 1.77 0 0 0 1.77 24h20.45A1.77 1.77 0 0 0 24 22.22V1.77A1.77 1.77 0 0 0 22.23 0z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btnGetStarted = document.getElementById('getStartedBtn');
+    const btnJoinNow = document.getElementById('joinNow');
+
+    btnGetStarted.addEventListener('click', () => {
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    btnJoinNow.addEventListener('click', () => {
+      alert('Thanks for your interest! Our sign-up form is coming soon.');
+    });
+  </script>
+</body>
+</html>
